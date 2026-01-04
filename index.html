@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Last Goodbye to Friends</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Georgia', serif;
+        }
+
+        /* Heart-Filled Background (Default) */
+        body {
+            background: radial-gradient(circle at 10% 20%, rgba(233, 64, 87, 0.15) 0%, rgba(242, 113, 33, 0.1) 90%), 
+                        url('https://images.unsplash.com/photo-1604940724533-e1513315d640?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80') fixed center/cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Optional Beach Background (Uncomment below to use instead) */
+        /*
+        body {
+            background: linear-gradient(rgba(15, 15, 25, 0.7), rgba(15, 15, 25, 0.7)),
+                        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1473&q=80') fixed center/cover;
+        }
+        */
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 15, 25, 0.65);
+            z-index: 0;
+        }
+
+        /* Floating Hearts Decoration */
+        .floating-hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart-deco {
+            position: absolute;
+            color: rgba(233, 64, 87, 0.3);
+            font-size: 1.2rem;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .heart-deco:nth-child(1) { top: 10%; left: 15%; animation-delay: 0s; }
+        .heart-deco:nth-child(2) { top: 25%; left: 80%; animation-delay: 1s; }
+        .heart-deco:nth-child(3) { top: 60%; left: 20%; animation-delay: 2s; }
+        .heart-deco:nth-child(4) { top: 85%; left: 70%; animation-delay: 3s; }
+        .heart-deco:nth-child(5) { top: 40%; left: 50%; animation-delay: 4s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        /* Main Wrapper */
+        .wrapper {
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            opacity: 0;
+            animation: pageFadeIn 1.5s ease forwards;
+            animation-delay: 0.3s;
+        }
+
+        /* Open Button Style */
+        .open-btn {
+            display: block;
+            margin: 0 auto 20px auto;
+            padding: 18px 45px;
+            background: linear-gradient(135deg, #E94057, #F27121);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(233, 64, 87, 0.35);
+            transition: all 0.4s ease;
+        }
+
+        .open-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(233, 64, 87, 0.5);
+        }
+
+        .open-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Message Container (Hidden by Default) */
+        .message-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 45px 50px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            display: none;
+            transform: scale(0.95);
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .message-container.active {
+            display: block;
+            transform: scale(1);
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+            border-bottom: 2px solid #F27121;
+            padding-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #2C3E50;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        /* Message Blocks */
+        .message-block {
+            color: #34495E;
+            line-height: 2;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            padding: 15px 20px;
+            border-left: 4px solid #E94057;
+        }
+
+        /* Signature Block */
+        .signature {
+            text-align: right;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #E94057;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed #F27121;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 650px) {
+            .open-btn {
+                font-size: 1.1rem;
+                padding: 15px 35px;
+            }
+
+            .message-container {
+                padding: 30px 25px;
+                border-radius: 15px;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .message-block {
+                font-size: 1rem;
+                line-height: 1.9;
+            }
+
+            .signature {
+                font-size: 1.1rem;
+                text-align: center;
+            }
+        }
+
+        @keyframes pageFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Decoration -->
+    <div class="floating-hearts">
+        <div class="heart-deco">❤️</div>
+        <div class="heart-deco">❤️</div>
+        <div class="heart-deco">❤️</div>
+        <div class="heart-deco">❤️</div>
+        <div class="heart-deco">❤️</div>
+    </div>
+
+    <div class="wrapper">
+        <!-- Clickable Open Button -->
+        <button class="open-btn" id="openMessageBtn">Open!!</button>
+
+        <!-- Hidden Message Container -->
+        <div class="message-container" id="messageContainer">
+            <div class="header">
+                <h1>To My Favorite Online Friends</h1>
+            </div>
+
+            <div class="message-block">
+                Goodbye, my Favorite Online Friends. I guess we’re strangers again—but this time, with memories.<br>
+                Thank you for everything you did for me.<br>
+                I know I will truly miss you: your laugh, your smile, your jokes, every <em>chikahan</em>, <em>kulitan</em>, <em>tampuhan</em>, also our conversations and everything about you.<br>
+                If we never meet again, I hope you’ll be happy for the rest of your life. Thank you— for the last time.
+            </div>
+
+            <div class="message-block">
+                So this is my last goodbye. I just wanted to say thank you for all that you've done for me— thank you for the love you’ve shown me, thank you for the love you gave me, thank you for treating me so well. It's hard to let go <em>pero kailangan</em>. SORRY, HINDI KO NATUPAD LAHAT (HINDI NA MATUTUPAD).<br>
+                Hindi ako galit o kung ano pa— wala namang nangyayari. I'm going to be taking a much needed break from social media; my mental health has not been the best.
+            </div>
+
+            <div class="message-block">
+                Maybe in another universe we're not cursed with long distance.<br><br>
+                Goodbye friends, thank you<br>
+                for the memories.
+            </div>
+
+            <!-- Your Signature -->
+            <div class="signature">
+                From,<br>
+                Ydnyl Barquilla<br>
+                your handsome friend 😊
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript for Click-to-Reveal -->
+    <script>
+        const openBtn = document.getElementById('openMessageBtn');
+        const messageContainer = document.getElementById('messageContainer');
+
+        openBtn.addEventListener('click', () => {
+            messageContainer.classList.add('active');
+            openBtn.style.display = 'none';
+            window.scrollTo(0, 0);
+        });
+    </script>
+</body>
+</html>
